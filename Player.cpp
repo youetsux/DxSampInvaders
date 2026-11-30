@@ -78,32 +78,21 @@ void Player::Update()
 			itr->Update();
 			// ビームが画面外に出たら削除する
 			if (itr->IsOutScreen()) {
+				itr->Dead();
+				//delete itr;
+				//itr = nullptr;
+			}
+		}
+	}
+
+	for (auto& itr : beams_) {
+		if (itr != nullptr) {
+			if (itr->IsAlive() == false) {
 				delete itr;
 				itr = nullptr;
 			}
 		}
 	}
-	//for (auto itr = beams_.begin(); itr != beams_.end(); itr++)
-	//{
-	//	if (*itr) {
-	//		(*itr)->Update();
-	//		// ビームが画面外に出たら削除する
-	//		if ((*itr)->IsOutScreen()) {
-	//			delete* itr;
-	//			*itr = nullptr;
-	//		}
-	//	}
-	//}
-	//for (int i = 0; i < beams_.size(); i++) {
-	//	if (beams_[i]) {
-	//		beams_[i]->Update();
-	//		// ビームが画面外に出たら削除する
-	//		if (beams_[i]->IsOutScreen()) {
-	//			delete beams_[i];
-	//			beams_[i] = nullptr;
-	//		}
-	//	}
-	//}
 }
 
 void Player::Draw()
@@ -116,10 +105,31 @@ void Player::Draw()
 		if (*itr)
 			(*itr)->Draw();
 	}
+	const int BEAM_BOX_SIZE = 20;
+	const int BEAM_BOX_LEFT = WIN_WIDTH / 2;
+	const int BEAM_BOX_TOP = WIN_HEIGHT - BEAM_BOX_SIZE -5;
+
+	for (int i = 0; i < beams_.size(); i++) {
+		int x1 = BEAM_BOX_LEFT + BEAM_BOX_SIZE*i;
+		int y1 = BEAM_BOX_TOP;
+		int x2 = x1 + BEAM_BOX_SIZE;
+		int y2 = y1 + BEAM_BOX_SIZE;
+		unsigned int color = GetColor(255, 0, 0);
+		if(beams_[i])
+			color = GetColor(0, 0, 0);
+		
+		DrawBox(x1, y1,
+				x2, y2, color, TRUE, 2);
+
+		DrawBox(x1, y1,
+			    x2, y2, GetColor(255,255,255), FALSE, 2);
+	}
+
 	//for (int i = 0; i < beams_.size(); i++) {
 	//	if (beams_[i])
 	//		beams_[i]->Draw();
 	//}
+
 }
 
 void Player::Release()

@@ -2,6 +2,8 @@
 #include "globals.h"
 #include "input.h"
 #include "Player.h"
+#include "Enemy.h"
+#include "Beam.h"
 
 namespace
 {
@@ -9,6 +11,7 @@ namespace
 	int crrTime;
 	int prevTime;
 	Player* player = nullptr;
+	Enemy* enemy = nullptr;
 }
 
 //関数のプロトタイプ宣言
@@ -17,8 +20,95 @@ void Update();
 void Draw();
 void Release();
 void MyGame();
+bool IsHitRect(const Vec2& pos1, int width1, int height1,
+	           const Vec2& pos2, int width2, int height2);
+bool PlayerBeamVSEnemy();
+
+
 
 float gDeltaTime = 0.0f; // フレーム間の時間差
+
+bool IsHitRect(const Vec2& pos1, int width1, int height1,
+	const Vec2& pos2, int width2, int height2)
+{
+	struct Rect
+	{
+		float left;
+		float top;
+		float right;
+		float bottom;
+	};
+	Rect A{
+		pos1.x,
+		pos1.y,
+		pos1.x + width1,
+		pos1.y + height1
+	};
+	Rect B{
+		pos2.x,
+		pos2.y,
+		pos2.x + width2,
+		pos2.y + height2
+	};
+
+	//if (B.left <= A.right && B.right >= A.left && B.top <= A.bottom && B.bottom >= A.top)
+	//{
+	//	return true;
+	//}
+
+	bool hit[4] = { false,false,false,false };
+	//①Bの左より、Aの右が大きい＝ぶつかってる。
+	if (B.left <= A.right)
+	{
+		hit[0] = true; 
+	}
+	//②Bの右より、Aの左が小さい＝ぶつかってる。
+	if (B.right >= A.left)
+	{
+		hit[1] = true;
+	}
+	//③Bの上より、Aの下が大きい＝ぶつかってる
+	if (B.top <= A.bottom)
+	{
+		hit[2] = true;
+	}
+	//④Bの下より、Aの上が小さい＝ぶつかってる
+	if (B.bottom >= A.top)
+	{
+		hit[3] = true;
+	}
+	if (hit[0] && hit[1] && hit[2] && hit[3])
+		return true;
+	else
+		return false;
+}
+
+bool PlayerBeamVSEnemy()
+{
+	if (player == nullptr || enemy == nullptr)
+		return false;
+	std::array<Beam*, 10>& beams = player->GetBeams();
+	//auto& beams = player->GetBeams();
+	Vec2 enemyPos = enemy->GetPos();
+	int enemyWidth = enemy->GetWidth();
+	int enemyHeight = enemy->GetHeight();
+
+	for (auto itr : beams)
+	{
+		if (itr == nullptr)
+			continue;
+		Vec2 beamPos = itr->GetPos();
+	
+		if (IsHitRect(enemyPos, enemyWidth, enemyHeight, 
+			          itr->GetPos(), itr->GetWidth(), itr->GetHeight()))
+		{
+			enemy->Dead();
+			itr->Dead();
+			return true;
+		}
+	}
+	return false;
+}
 
 void DxInit()
 {
@@ -41,6 +131,7 @@ void DxInit()
 void Init()
 {
 	player = new Player();
+	enemy = new Enemy();
 }
 
 void MyGame()
@@ -58,12 +149,24 @@ void Update()
 {
 	if(player)
 		player->Update();
+	if(enemy)
+		enemy->Update();
+	PlayerBeamVSEnemy();
+	if (enemy) {
+		if (enemy->IsAlive() == false) {
+			delete enemy;
+			enemy = nullptr;
+		}
+	}
+
 }
 
 void Draw()
 {
 	if (player)
 		player->Draw();	
+	if(enemy)
+		enemy->Draw();
 }
 
 

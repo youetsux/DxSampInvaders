@@ -7,9 +7,9 @@ CharaBase::CharaBase()
 	dir_(NONE),
 	width_(0), height_(0),
 	speed_(0.0f),
-	imageHandle_(-1)
+	imageHandle_(-1), isAlive_(true)
 {
-	imageHandle_ = LoadGraph("Assets//batu.png");
+	//imageHandle_ = LoadGraph("Assets//batu.png");
 }
 
 CharaBase::~CharaBase()
