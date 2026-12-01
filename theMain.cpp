@@ -4,14 +4,16 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "Beam.h"
+#include <vector>
 
 namespace
 {
-	const int BGCOLOR[3] = {0, 0, 0}; // ”wŒiF{ 255, 250, 205 }; // ”wŒiF
+	const int BGCOLOR[3] = { 0, 0, 0 }; // ”wŒiF{ 255, 250, 205 }; // ”wŒiF
 	int crrTime;
 	int prevTime;
 	Player* player = nullptr;
-	Enemy* enemy = nullptr;
+	//Enemy* enemy = nullptr;
+	std::vector<Enemy*> enemies;
 }
 
 //ŠÖ”‚Ìƒvƒƒgƒ^ƒCƒvéŒ¾
@@ -21,8 +23,9 @@ void Draw();
 void Release();
 void MyGame();
 bool IsHitRect(const Vec2& pos1, int width1, int height1,
-	           const Vec2& pos2, int width2, int height2);
-bool PlayerBeamVSEnemy();
+	const Vec2& pos2, int width2, int height2);
+bool PlayerBeamVSEnemies();//•¡”‚Ì“G‚É‘Î‰
+//bool PlayerBeamVSEnemy();
 
 
 
@@ -60,7 +63,7 @@ bool IsHitRect(const Vec2& pos1, int width1, int height1,
 	//‡@B‚Ì¶‚æ‚èAA‚Ì‰E‚ª‘å‚«‚¢‚Ô‚Â‚©‚Á‚Ä‚éB
 	if (B.left <= A.right)
 	{
-		hit[0] = true; 
+		hit[0] = true;
 	}
 	//‡AB‚Ì‰E‚æ‚èAA‚Ì¶‚ª¬‚³‚¢‚Ô‚Â‚©‚Á‚Ä‚éB
 	if (B.right >= A.left)
@@ -82,33 +85,68 @@ bool IsHitRect(const Vec2& pos1, int width1, int height1,
 	else
 		return false;
 }
-
-bool PlayerBeamVSEnemy()
+bool PlayerBeamVSEnemies()
 {
-	if (player == nullptr || enemy == nullptr)
+	if (player == nullptr)
+		return false;
+	if (enemies.size() == 0)
 		return false;
 	std::array<Beam*, 10>& beams = player->GetBeams();
-	//auto& beams = player->GetBeams();
-	Vec2 enemyPos = enemy->GetPos();
-	int enemyWidth = enemy->GetWidth();
-	int enemyHeight = enemy->GetHeight();
-
-	for (auto itr : beams)
+	for (int i = 0; i < enemies.size(); i++)
 	{
-		if (itr == nullptr)
+		//¡Œ©‚Ä‚é“G‚Íenemies[i]
+		if (enemies[i] == nullptr)
 			continue;
-		Vec2 beamPos = itr->GetPos();
-	
-		if (IsHitRect(enemyPos, enemyWidth, enemyHeight, 
-			          itr->GetPos(), itr->GetWidth(), itr->GetHeight()))
+		Vec2 enemyPos = enemies[i]->GetPos();
+		int enemyWidth = enemies[i]->GetWidth();
+		int enemyHeight = enemies[i]->GetHeight();
+		for (int j = 0; j < beams.size(); j++)
 		{
-			enemy->Dead();
-			itr->Dead();
-			return true;
+			if (beams[j] == nullptr)
+				continue;
+			//¡Œ©‚Ä‚éƒr[ƒ€‚Íbeams[j]
+			Vec2 beamPos = beams[j]->GetPos();
+			int  beamWidth = beams[j]->GetWidth();
+			int  beamHeight = beams[j]->GetHeight();
+
+			if (IsHitRect(enemyPos, enemyWidth, enemyHeight,
+				beamPos, beamWidth, beamHeight) == true)
+			{
+				beams[j]->Dead();
+				enemies[i]->Dead();
+				return  true;
+			}
 		}
 	}
 	return false;
 }
+
+//bool PlayerBeamVSEnemy()
+//{
+//	if (player == nullptr || enemy == nullptr)
+//		return false;
+//	std::array<Beam*, 10>& beams = player->GetBeams();
+//	//auto& beams = player->GetBeams();
+//	Vec2 enemyPos = enemy->GetPos();
+//	int enemyWidth = enemy->GetWidth();
+//	int enemyHeight = enemy->GetHeight();
+//
+//	for (auto itr : beams)
+//	{
+//		if (itr == nullptr)
+//			continue;
+//		Vec2 beamPos = itr->GetPos();
+//	
+//		if (IsHitRect(enemyPos, enemyWidth, enemyHeight, 
+//			          itr->GetPos(), itr->GetWidth(), itr->GetHeight()))
+//		{
+//			enemy->Dead();
+//			itr->Dead();
+//			return true;
+//		}
+//	}
+//	return false;
+//}
 
 void DxInit()
 {
@@ -117,7 +155,7 @@ void DxInit()
 	SetMainWindowText("TITLE");
 	SetGraphMode(WIN_WIDTH, WIN_HEIGHT, 32);
 	SetWindowSizeExtendRate(1.0);
-	SetBackgroundColor(BGCOLOR[0],BGCOLOR[1],BGCOLOR[2]);
+	SetBackgroundColor(BGCOLOR[0], BGCOLOR[1], BGCOLOR[2]);
 
 	// ‚c‚wƒ‰ƒCƒuƒ‰ƒŠ‰Šú‰»ˆ—
 	if (DxLib_Init() == -1)
@@ -131,7 +169,19 @@ void DxInit()
 void Init()
 {
 	player = new Player();
-	enemy = new Enemy();
+	//enemy = new Enemy();
+	const int ENEMY_ROWS = 10;
+	const int ENEMY_COLS = 15;
+	const int ENEMY_SPACING_X = 40;
+	const int ENEMY_SIZE = 32;
+	const Vec2 ENEMY_START_POS = Vec2(100.0f, 100.0f);
+	for (int j = 0; j < ENEMY_ROWS; j++) {
+		for (int i = 0; i < ENEMY_COLS; i++) {
+			enemies.push_back(new Enemy(Vec2(ENEMY_START_POS.x + i * ENEMY_SPACING_X, 
+				                             ENEMY_START_POS.y + j * ENEMY_SPACING_X)));
+		}
+	}
+
 }
 
 void MyGame()
@@ -147,32 +197,51 @@ void MyGame()
 
 void Update()
 {
-	if(player)
+	if (player)
 		player->Update();
-	if(enemy)
-		enemy->Update();
-	PlayerBeamVSEnemy();
-	if (enemy) {
-		if (enemy->IsAlive() == false) {
-			delete enemy;
-			enemy = nullptr;
-		}
+	//if(enemy)
+	//	enemy->Update();
+	for (int i = 0; i < enemies.size(); i++)
+	{
+		if (enemies[i] != nullptr)
+			enemies[i]->Update();
 	}
 
+	PlayerBeamVSEnemies();
+	//PlayerBeamVSEnemy();
+	//if (enemy) {
+	//	if (enemy->IsAlive() == false) {
+	//		delete enemy;
+	//		enemy = nullptr;
+	//	}
+	//}
+	for (int i = 0; i < enemies.size(); i++)
+	{
+		if (enemies[i] != nullptr) {
+			if (enemies[i]->IsAlive() == false) {
+				delete enemies[i];
+				enemies[i] = nullptr;
+			}
+		}
+	}
 }
 
 void Draw()
 {
 	if (player)
-		player->Draw();	
-	if(enemy)
-		enemy->Draw();
+		player->Draw();
+	//if(enemy)
+	//	enemy->Draw();
+	for (int i = 0; i < enemies.size(); i++)
+	{
+		if (enemies[i] != nullptr)
+			enemies[i]->Draw();
+	}
 }
 
 
 void Release()
-{
-}
+{}
 
 int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nCmdShow)
 {

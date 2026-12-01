@@ -2,7 +2,7 @@
 #include "CharaBase.h"
 #include <array>
 
-
+const int BEAM_MAX = 10;
 class Beam;
 
 class Player :
@@ -14,12 +14,13 @@ public:
 	void Update();
 	void Draw();
 	void Release();
-	std::array<Beam*, 10>& GetBeams()
+	std::array<Beam*, BEAM_MAX>& GetBeams()
 	{ return beams_; }
 private:
 	void Move();
 	unsigned int color_;//プレイヤーの色
-	std::array<Beam*, 10> beams_;
+	std::array<Beam*, BEAM_MAX> beams_;
 	//Beam* beams_[10];といっしょ
+	
 };
 
