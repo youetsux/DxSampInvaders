@@ -135,6 +135,7 @@
     <ClCompile Include="Beam.cpp" />
     <ClCompile Include="CharaBase.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="EnemyGroup.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="theMain.cpp" />
@@ -144,6 +145,7 @@
     <ClInclude Include="Beam.h" />
     <ClInclude Include="CharaBase.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="EnemyGroup.h" />
     <ClInclude Include="globals.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="Player.h" />

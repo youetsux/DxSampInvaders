@@ -14,6 +14,8 @@ public:
 private:
 	void Move();
 	unsigned int color_;//プレイヤーの色
+	Vec2 startPos_;
+	float moveTimer_ = 0.0f;
 
 };
 

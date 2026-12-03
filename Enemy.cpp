@@ -1,7 +1,7 @@
 #include "Enemy.h"
 #include <DxLib.h>
 #include "globals.h"
-
+#include <cmath>
 namespace {
 	const unsigned int ENEMY_COLOR = GetColor(234, 85, 6);
 	const float CENTER_X = WIN_WIDTH / 2.0f;
@@ -34,10 +34,16 @@ Enemy::Enemy(const Vec2& pos)
 	dir_ = DIR::NONE;
 	imageHandle_ = -1;//画像ハンドルの初期化（今回は使わない）
 	color_ = ENEMY_COLOR;
+	startPos_ = pos;
 }
 
 Enemy::~Enemy(){}
-void Enemy::Update(){}
+void Enemy::Update()
+{
+	moveTimer_ += 0.02f;
+
+	pos_.x = startPos_.x + 200.0f * sin(moveTimer_);
+}
 
 void Enemy::Draw()
 {

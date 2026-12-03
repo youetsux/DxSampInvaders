@@ -12,6 +12,7 @@ namespace {
 	const int PLAYER_WIDTH = 32; // プレイヤーの幅
 	const int PLAYER_HEIGHT = 32; // プレイヤーの高さ
 	//Beam* beam = nullptr;
+	const int BEAM_MAX = 10;
 }
 
 Player::Player()
@@ -25,13 +26,19 @@ Player::Player()
 	imageHandle_ = -1;//画像ハンドルの初期化（今回は使わない）
 	color_ = PLAYER_COLOR;
 
+	//ビームの初期化、ここで数が確定 定数BEAM_MAXの数だけnullptrを入れる
+	for (int i = 0; i < BEAM_MAX; i++)
+		beams_.push_back(nullptr);
+
+
 	//std::array<Beam*, 3>::iterator theI;
 	//for (auto itr = beams_.begin(); itr != beams_.end(); itr++)
 	//範囲for文
-	for (auto& itr : beams_)
-	{
-		itr = nullptr;
-	}
+
+	//for (auto& itr : beams_)
+	//{
+	//	itr = nullptr;
+	//}
 
 	//for (int i = 0; i < beams_.size(); i++)
 	//	beams_[i] = nullptr;
@@ -54,6 +61,7 @@ void Player::Update()
 				break;
 			}
 		}
+
 		//ビームを発射する処理を書く
 		//for (auto itr = beams_.begin(); itr != beams_.end(); itr++)
 		//{

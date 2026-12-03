@@ -5,6 +5,7 @@
 #include "Enemy.h"
 #include "Beam.h"
 #include <vector>
+#include "EnemyGroup.h"
 
 namespace
 {
@@ -13,7 +14,8 @@ namespace
 	int prevTime;
 	Player* player = nullptr;
 	//Enemy* enemy = nullptr;
-	std::vector<Enemy*> enemies;
+	//std::vector<Enemy*> enemies;
+	EnemyGroup* enemyGroup = nullptr;
 }
 
 //関数のプロトタイプ宣言
@@ -89,9 +91,13 @@ bool PlayerBeamVSEnemies()
 {
 	if (player == nullptr)
 		return false;
-	if (enemies.size() == 0)
+	//if (enemies.size() == 0)
+	//	return false;
+	if (enemyGroup == nullptr)
 		return false;
-	std::array<Beam*, 10>& beams = player->GetBeams();
+
+	std::vector<Enemy*>& enemies = enemyGroup->GetEnemies();
+	std::vector<Beam*>& beams = player->GetBeams();
 	for (int i = 0; i < enemies.size(); i++)
 	{
 		//今見てる敵はenemies[i]
@@ -170,23 +176,11 @@ void Init()
 {
 	player = new Player();
 	//enemy = new Enemy();
-	const int ENEMY_ROWS = 10;
-	const int ENEMY_COLS = 15;
-	const int ENEMY_SPACING_X = 40;
-	const int ENEMY_SIZE = 32;
-	const Vec2 ENEMY_START_POS = Vec2(100.0f, 100.0f);
-	for (int j = 0; j < ENEMY_ROWS; j++) {
-		for (int i = 0; i < ENEMY_COLS; i++) {
-			enemies.push_back(new Enemy(Vec2(ENEMY_START_POS.x + i * ENEMY_SPACING_X, 
-				                             ENEMY_START_POS.y + j * ENEMY_SPACING_X)));
-		}
-	}
-
+	enemyGroup = new EnemyGroup();//敵のグループを生成
 }
 
 void MyGame()
 {
-
 	//DrawFormatString(100, 100, GetColor(0, 0, 0), "ウィンドウのテスト");
 	//static int timer = 0;
 	//timer++;
@@ -201,11 +195,13 @@ void Update()
 		player->Update();
 	//if(enemy)
 	//	enemy->Update();
-	for (int i = 0; i < enemies.size(); i++)
-	{
-		if (enemies[i] != nullptr)
-			enemies[i]->Update();
-	}
+	//for (int i = 0; i < enemies.size(); i++)
+	//{
+	//	if (enemies[i] != nullptr)
+	//		enemies[i]->Update();
+	//}
+	if (enemyGroup)
+		enemyGroup->Update();
 
 	PlayerBeamVSEnemies();
 	//PlayerBeamVSEnemy();
@@ -215,15 +211,16 @@ void Update()
 	//		enemy = nullptr;
 	//	}
 	//}
-	for (int i = 0; i < enemies.size(); i++)
-	{
-		if (enemies[i] != nullptr) {
-			if (enemies[i]->IsAlive() == false) {
-				delete enemies[i];
-				enemies[i] = nullptr;
-			}
-		}
-	}
+	//for (int i = 0; i < enemies.size(); i++)
+	//{
+	//	if (enemies[i] != nullptr) {
+	//		if (enemies[i]->IsAlive() == false) {
+	//			delete enemies[i];
+	//			enemies[i] = nullptr;
+	//			break;
+	//		}
+	//	}
+	//}
 }
 
 void Draw()
@@ -232,11 +229,13 @@ void Draw()
 		player->Draw();
 	//if(enemy)
 	//	enemy->Draw();
-	for (int i = 0; i < enemies.size(); i++)
-	{
-		if (enemies[i] != nullptr)
-			enemies[i]->Draw();
-	}
+	//for (int i = 0; i < enemies.size(); i++)
+	//{
+	//	if (enemies[i] != nullptr)
+	//		enemies[i]->Draw();
+	//}
+	if (enemyGroup)
+		enemyGroup->Draw();
 }
 
 
@@ -253,6 +252,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 
 	while (true)
 	{
+
 		ClearDrawScreen();
 		Input::KeyStateUpdate(); // キー入力の状態を更新
 
@@ -263,7 +263,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 
 		//ここにやりたい処理を書く
 		MyGame(); //MyGame=Update+Draw
-
+	
 		ScreenFlip();
 		WaitTimer(16);
 
