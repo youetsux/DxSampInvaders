@@ -6,6 +6,7 @@
 #include "Beam.h"
 #include <vector>
 #include "EnemyGroup.h"
+//#include "FireWork.h"
 
 namespace
 {
@@ -16,6 +17,7 @@ namespace
 	//Enemy* enemy = nullptr;
 	//std::vector<Enemy*> enemies;
 	EnemyGroup* enemyGroup = nullptr;
+	//std::list<FireWork*> fireWorks;
 }
 
 //関数のプロトタイプ宣言
@@ -103,6 +105,8 @@ bool PlayerBeamVSEnemies()
 		//今見てる敵はenemies[i]
 		if (enemies[i] == nullptr)
 			continue;
+		if (enemies[i]->IsAlive() == false)
+			continue;
 		Vec2 enemyPos = enemies[i]->GetPos();
 		int enemyWidth = enemies[i]->GetWidth();
 		int enemyHeight = enemies[i]->GetHeight();
@@ -118,8 +122,10 @@ bool PlayerBeamVSEnemies()
 			if (IsHitRect(enemyPos, enemyWidth, enemyHeight,
 				beamPos, beamWidth, beamHeight) == true)
 			{
+			//	fireWorks.push_back(new FireWork({10, 10}));
 				beams[j]->Dead();
 				enemies[i]->Dead();
+				
 				return  true;
 			}
 		}
@@ -203,7 +209,10 @@ void Update()
 	if (enemyGroup)
 		enemyGroup->Update();
 
+
+
 	PlayerBeamVSEnemies();
+
 	//PlayerBeamVSEnemy();
 	//if (enemy) {
 	//	if (enemy->IsAlive() == false) {
@@ -236,6 +245,9 @@ void Draw()
 	//}
 	if (enemyGroup)
 		enemyGroup->Draw();
+
+
+
 }
 
 

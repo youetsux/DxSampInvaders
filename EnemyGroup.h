@@ -1,7 +1,9 @@
 #pragma once
 #include <vector>
+#include <list>
 
 class Enemy;
+class FireWork;
 class EnemyGroup
 {
 public:
@@ -16,5 +18,6 @@ public:
 	}
 private:
 	std::vector<Enemy *> enemies_;
+	std::list<FireWork*> fireWorks_;
 };
 

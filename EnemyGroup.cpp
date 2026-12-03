@@ -2,6 +2,7 @@
 #include "Vec2.h"
 #include "Enemy.h"
 #include <vector>
+#include "FireWork.h"
 
 namespace {
 	const int ENEMY_ROWS = 10;
@@ -42,8 +43,18 @@ void EnemyGroup::Update()
 	{
 		if (itr != nullptr) {
 			if (itr->IsAlive() == false) {
+				fireWorks_.push_back(new FireWork(itr->GetPos()));
 				delete itr;
 				itr = nullptr;
+			}
+		}
+	}
+
+	for (auto itr : fireWorks_)
+	{
+		if (itr != nullptr) {
+			if (itr->IsAlive() == true) {
+				itr->Update();
 			}
 		}
 	}
@@ -52,6 +63,15 @@ void EnemyGroup::Update()
 void EnemyGroup::Draw()
 {
 	for (auto itr : enemies_)
+	{
+		if (itr != nullptr) {
+			if (itr->IsAlive() == true) {
+				itr->Draw();
+			}
+		}
+	}
+
+	for (auto itr : fireWorks_)
 	{
 		if (itr != nullptr) {
 			if (itr->IsAlive() == true) {

@@ -136,7 +136,9 @@
     <ClCompile Include="CharaBase.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyGroup.cpp" />
+    <ClCompile Include="FireWork.cpp" />
     <ClCompile Include="Input.cpp" />
+    <ClCompile Include="Particle.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="theMain.cpp" />
     <ClCompile Include="Vec2.cpp" />
@@ -146,8 +148,10 @@
     <ClInclude Include="CharaBase.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyGroup.h" />
+    <ClInclude Include="FireWork.h" />
     <ClInclude Include="globals.h" />
     <ClInclude Include="Input.h" />
+    <ClInclude Include="Particle.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Vec2.h" />
   </ItemGroup>
