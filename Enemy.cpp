@@ -22,6 +22,7 @@ Enemy::Enemy()
 	dir_ = DIR::NONE;
 	imageHandle_ = -1;//画像ハンドルの初期化（今回は使わない）
 	color_ = ENEMY_COLOR;
+	HP_ = 1; // 初期HPを設定	
 }
 
 Enemy::Enemy(const Vec2& pos)
@@ -35,14 +36,13 @@ Enemy::Enemy(const Vec2& pos)
 	imageHandle_ = -1;//画像ハンドルの初期化（今回は使わない）
 	color_ = ENEMY_COLOR;
 	startPos_ = pos;
+	HP_ = 1; // 初期HPを設定
 }
 
 Enemy::~Enemy(){}
 void Enemy::Update()
 {
-	moveTimer_ += 0.02f;
-
-	pos_.x = startPos_.x + 200.0f * sin(moveTimer_);
+	Move();
 }
 
 void Enemy::Draw()
@@ -54,4 +54,17 @@ void Enemy::Draw()
 }
 
 void Enemy::Release(){}
-void Enemy::Move(){}
+void Enemy::Hit()
+{
+	HP_--;
+	if (HP_ <= 0) {
+		// 敵が倒されたときの処理
+		Dead();
+	}
+}
+void Enemy::Move()
+{
+	moveTimer_ += 0.02f;
+
+	pos_.x = startPos_.x + 200.0f * sin(moveTimer_);
+}

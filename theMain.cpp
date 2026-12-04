@@ -6,6 +6,7 @@
 #include "Beam.h"
 #include <vector>
 #include "EnemyGroup.h"
+#include "ArmoredEnemy.h"
 
 namespace
 {
@@ -98,6 +99,7 @@ bool PlayerBeamVSEnemies()
 
 	std::vector<Enemy*>& enemies = enemyGroup->GetEnemies();
 	std::vector<Beam*>& beams = player->GetBeams();
+	std::vector<ArmoredEnemy*> amdEnemies = enemyGroup->GetAmdEnemies();
 	for (int i = 0; i < enemies.size(); i++)
 	{
 		//¡Œ©‚Ä‚é“G‚Íenemies[i]
@@ -119,11 +121,39 @@ bool PlayerBeamVSEnemies()
 				beamPos, beamWidth, beamHeight) == true)
 			{
 				beams[j]->Dead();
-				enemies[i]->Dead();
+				enemies[i]->Hit();
 				return  true;
 			}
 		}
 	}
+
+	for (int i = 0; i < amdEnemies.size(); i++)
+	{
+		//¡Œ©‚Ä‚é“G‚Íenemies[i]
+		if (amdEnemies[i] == nullptr)
+			continue;
+		Vec2 enemyPos = amdEnemies[i]->GetPos();
+		int enemyWidth = amdEnemies[i]->GetWidth();
+		int enemyHeight = amdEnemies[i]->GetHeight();
+		for (int j = 0; j < beams.size(); j++)
+		{
+			if (beams[j] == nullptr)
+				continue;
+			//¡Œ©‚Ä‚éƒr[ƒ€‚Íbeams[j]
+			Vec2 beamPos = beams[j]->GetPos();
+			int  beamWidth = beams[j]->GetWidth();
+			int  beamHeight = beams[j]->GetHeight();
+
+			if (IsHitRect(enemyPos, enemyWidth, enemyHeight,
+				beamPos, beamWidth, beamHeight) == true)
+			{
+				beams[j]->Dead();
+				amdEnemies[i]->Hit();
+				return  true;
+			}
+		}
+	}
+
 	return false;
 }
 

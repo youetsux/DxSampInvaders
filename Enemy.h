@@ -1,5 +1,6 @@
 #pragma once
 #include "CharaBase.h"
+#include <list>
 
 class Enemy :
     public CharaBase
@@ -11,11 +12,13 @@ public:
 	void Update();
 	void Draw();
 	void Release();
+	void Hit();
 private:
-	void Move();
-	unsigned int color_;//プレイヤーの色
 	Vec2 startPos_;
 	float moveTimer_ = 0.0f;
-
+protected:
+	void Move();
+	unsigned int color_;
+	int HP_;
 };
 

@@ -132,6 +132,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ArmoredEnemy.cpp" />
     <ClCompile Include="Beam.cpp" />
     <ClCompile Include="CharaBase.cpp" />
     <ClCompile Include="Enemy.cpp" />
@@ -142,6 +143,7 @@
     <ClCompile Include="Vec2.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ArmoredEnemy.h" />
     <ClInclude Include="Beam.h" />
     <ClInclude Include="CharaBase.h" />
     <ClInclude Include="Enemy.h" />

@@ -2,6 +2,8 @@
 #include <vector>
 
 class Enemy;
+class ArmoredEnemy;
+
 class EnemyGroup
 {
 public:
@@ -14,7 +16,12 @@ public:
 	{
 		return enemies_;
 	}
+	std::vector<ArmoredEnemy*>& GetAmdEnemies()
+	{
+		return amdEnemies_;
+	}
 private:
 	std::vector<Enemy *> enemies_;
+	std::vector<ArmoredEnemy*> amdEnemies_;
 };
 
