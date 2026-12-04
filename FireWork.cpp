@@ -3,7 +3,7 @@
 #include "Vec2.h"
 
 namespace {
-	const int MAX_PARTICLES = 256;
+	const int MAX_PARTICLES = 128;
 
 }
 

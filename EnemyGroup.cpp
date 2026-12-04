@@ -30,7 +30,7 @@ EnemyGroup::~EnemyGroup()
 
 void EnemyGroup::Update()
 {
-	for (auto itr : enemies_)
+	for (auto& itr : enemies_)
 	{
 		if (itr != nullptr) {
 			if (itr->IsAlive() == true) {
@@ -39,7 +39,7 @@ void EnemyGroup::Update()
 		}
 	}
 
-	for (auto itr : enemies_)
+	for (auto& itr : enemies_)
 	{
 		if (itr != nullptr) {
 			if (itr->IsAlive() == false) {
@@ -50,7 +50,7 @@ void EnemyGroup::Update()
 		}
 	}
 
-	for (auto itr : fireWorks_)
+	for (auto& itr : fireWorks_)
 	{
 		if (itr != nullptr) {
 			if (itr->IsAlive() == true) {
@@ -71,7 +71,7 @@ void EnemyGroup::Draw()
 		}
 	}
 
-	for (auto itr : fireWorks_)
+	for (auto& itr : fireWorks_)
 	{
 		if (itr != nullptr) {
 			if (itr->IsAlive() == true) {
@@ -83,7 +83,7 @@ void EnemyGroup::Draw()
 
 void EnemyGroup::Release()
 {
-	for (auto itr : enemies_)
+	for (auto& itr : enemies_)
 	{
 		if (itr != nullptr) {
 			delete itr;
